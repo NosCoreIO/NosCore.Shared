@@ -31,7 +31,7 @@ namespace NosCore.Shared.I18N
         {
             var dict = new Dictionary<string, int>();
             var list = Directory.GetFiles(FindSolutionDirectory(), "*.cs",
-                new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true });
+                new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true, AttributesToSkip = 0 });
             foreach (var file in list)
             {
                 var content = File.ReadAllText(file);
