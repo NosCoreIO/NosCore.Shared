@@ -30,8 +30,8 @@ namespace NosCore.Shared.I18N
         public static IEnumerable<T> GetUselessLanguageKeys<T>()
         {
             var dict = new Dictionary<string, int>();
-            var list = Directory.GetFiles(Environment.CurrentDirectory + @"../../..", "*.cs",
-                SearchOption.AllDirectories);
+            var list = Directory.GetFiles(FindSolutionDirectory(), "*.cs",
+                new EnumerationOptions { RecurseSubdirectories = true, IgnoreInaccessible = true, AttributesToSkip = 0 });
             foreach (var file in list)
             {
                 var content = File.ReadAllText(file);
@@ -63,6 +63,19 @@ namespace NosCore.Shared.I18N
                     yield return (T)val;
                 }
             }
+        }
+
+        private static string FindSolutionDirectory()
+        {
+            for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory != null; directory = directory.Parent)
+            {
+                if (directory.EnumerateFiles("*.sln").Any() || directory.EnumerateFiles("*.slnx").Any())
+                {
+                    return directory.FullName;
+                }
+            }
+
+            throw new DirectoryNotFoundException($"No solution file above {AppContext.BaseDirectory}");
         }
     }
 }
