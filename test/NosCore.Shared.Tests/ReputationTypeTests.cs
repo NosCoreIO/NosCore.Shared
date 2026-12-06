@@ -19,5 +19,14 @@ namespace NosCore.Shared.Tests
         {
             Assert.AreEqual(nameof(ReputationType.None), Enum.GetName(typeof(ReputationType), (byte)0));
         }
+
+        [TestMethod]
+        public void TheHeroIconsFollowTheThreeLegendIcons()
+        {
+            Assert.AreEqual(nameof(ReputationType.RedLegend), Enum.GetName(typeof(ReputationType), (byte)30));
+            Assert.AreEqual(nameof(ReputationType.AncientHero), Enum.GetName(typeof(ReputationType), (byte)31));
+            Assert.AreEqual(nameof(ReputationType.MysteriousHero), Enum.GetName(typeof(ReputationType), (byte)32));
+            Assert.AreEqual(nameof(ReputationType.LegendaryHero), Enum.GetName(typeof(ReputationType), (byte)33));
+        }
     }
 }
