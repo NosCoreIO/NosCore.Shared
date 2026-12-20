@@ -34,7 +34,9 @@ namespace NosCore.Shared.I18N
 
         public static LoggerConfiguration GetLoggerConfiguration()
         {
-            return new LoggerConfiguration().ReadFrom.Configuration(_configuration!);
+            var configuration = _configuration
+                ?? throw new InvalidOperationException($"{nameof(Logger)}.{nameof(Initialize)} has not been called");
+            return new LoggerConfiguration().ReadFrom.Configuration(configuration);
         }
 
         public static void PrintHeader(string text)
