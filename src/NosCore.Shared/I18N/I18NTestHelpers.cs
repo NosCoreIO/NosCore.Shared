@@ -10,12 +10,12 @@ namespace NosCore.Shared.I18N
     {
         public static IEnumerable<T> GetKeysWithMissingTranslations<T>(ILogLanguageLocalizer<T> localizer) where T : struct, Enum
         {
-            foreach (var val in Enum.GetValues(typeof(T)))
+            foreach (var val in Enum.GetValues<T>())
             {
-                var value = localizer[(T)val!];
+                var value = localizer[val];
                 if (value.ResourceNotFound || value == $"#<{val}>")
                 {
-                    yield return (T)val;
+                    yield return val;
                 }
             }
         }

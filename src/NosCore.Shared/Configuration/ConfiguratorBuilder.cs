@@ -53,11 +53,11 @@ namespace NosCore.Shared.Configuration
 
         public static IConfigurationRoot InitializeConfiguration(string[] args, string[] fileNames)
         {
-            var pathIndex = Array.IndexOf(args!, "--config");
+            var pathIndex = Array.IndexOf(args, "--config");
             string? path = null;
-            if (pathIndex > -1 && args?.Length > pathIndex + 1)
+            if (pathIndex > -1 && args.Length > pathIndex + 1)
             {
-                path = Path.IsPathRooted(args![pathIndex + 1]) ? args[pathIndex + 1] : AppDomain.CurrentDomain.BaseDirectory + args[pathIndex + 1];
+                path = Path.IsPathRooted(args[pathIndex + 1]) ? args[pathIndex + 1] : AppDomain.CurrentDomain.BaseDirectory + args[pathIndex + 1];
             }
             var conf = new ConfigurationBuilder()
                 .SetBasePath(path ?? AppDomain.CurrentDomain.BaseDirectory + ConfigurationPath);
