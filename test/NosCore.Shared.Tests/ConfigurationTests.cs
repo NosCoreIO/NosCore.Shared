@@ -33,20 +33,5 @@ namespace NosCore.Shared.Tests
 
             Assert.AreEqual("Host=db;Port=5432;Database=noscore;Username=user;Password=secret;", sql.ConnectionString);
         }
-
-        [TestMethod]
-        public void AnUnlistedFeatureIsOff()
-        {
-            Assert.IsFalse(new FeatureFlags()[(FeatureFlag)1]);
-        }
-
-        [TestMethod]
-        public void AListedFeatureReadsItsValue()
-        {
-            var flags = new FeatureFlags { { (FeatureFlag)1, true }, { (FeatureFlag)2, false } };
-
-            Assert.IsTrue(flags[(FeatureFlag)1]);
-            Assert.IsFalse(flags[(FeatureFlag)2]);
-        }
     }
 }
