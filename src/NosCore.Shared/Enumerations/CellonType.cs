@@ -6,11 +6,12 @@
 
 namespace NosCore.Shared.Enumerations
 {
+    // The client reads these numbers in an accessory's e_info.
     public enum CellonType : byte
     {
         Hp,
-        HpRecovery,
         Mp,
+        HpRecovery,
         MpRecovery,
         MpConsumption,
         CriticalDamageDecrease
