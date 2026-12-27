@@ -3,6 +3,7 @@
 // | | ' | \/ |`._`.| \_| \/ | v / _|
 // |_|\__|\__/ |___/ \__/\__/|_|_\___|
 // -----------------------------------
+using System.Data.Common;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using NosCore.Shared.Configuration;
 
@@ -32,6 +33,23 @@ namespace NosCore.Shared.Tests
             };
 
             Assert.AreEqual("Host=db;Port=5432;Database=noscore;Username=user;Password=secret;", sql.ConnectionString);
+        }
+
+        [TestMethod]
+        [DataRow("se;cret")]
+        [DataRow("se=cret")]
+        [DataRow(" secret ")]
+        [DataRow("'secret'")]
+        [DataRow("se\"cr'et")]
+        [DataRow("secret;Host=elsewhere")]
+        public void APasswordIsReadBackFromTheConnectionStringAsItWasSet(string password)
+        {
+            var sql = new SqlConnectionConfiguration { Host = "db", Port = 5432, Database = "noscore", Username = "user", Password = password };
+
+            var read = new DbConnectionStringBuilder { ConnectionString = sql.ConnectionString };
+
+            Assert.AreEqual(password, read["Password"]);
+            Assert.AreEqual("db", read["Host"]);
         }
     }
 }

@@ -5,6 +5,9 @@
 // -----------------------------------
 
 using System.ComponentModel.DataAnnotations;
+using System.Data.Common;
+using System.Globalization;
+using System.Text;
 
 namespace NosCore.Shared.Configuration
 {
@@ -27,7 +30,18 @@ namespace NosCore.Shared.Configuration
         [Required]
         public string? Password { get; set; }
 
-        public string ConnectionString =>
-            $"Host={Host};Port={Port};Database={Database};Username={Username};Password={Password};";
+        public string ConnectionString
+        {
+            get
+            {
+                var connection = new StringBuilder();
+                DbConnectionStringBuilder.AppendKeyValuePair(connection, nameof(Host), Host);
+                DbConnectionStringBuilder.AppendKeyValuePair(connection, nameof(Port), Port.ToString(CultureInfo.InvariantCulture));
+                DbConnectionStringBuilder.AppendKeyValuePair(connection, nameof(Database), Database);
+                DbConnectionStringBuilder.AppendKeyValuePair(connection, nameof(Username), Username);
+                DbConnectionStringBuilder.AppendKeyValuePair(connection, nameof(Password), Password);
+                return connection.Append(';').ToString();
+            }
+        }
     }
 }
